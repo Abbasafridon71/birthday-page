@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تولد عباس آفریدون 🎉</title>
+<style>
+  /* پس زمینه انیمیشنی */
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Tahoma', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(120deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #fff;
+    text-align: center;
+  }@keyframes gradientBG { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+
+h1 { font-size: 2.5em; margin-top: 20px; text-shadow: 2px 2px 5px #000; }
+
+#clock, #age, #days, #countdown { margin: 15px 0; font-size: 1.5em; text-shadow: 1px 1px 4px #000; }
+
+/* بادکنک */ .balloon { position: absolute; bottom: -100px; width: 50px; height: 70px; border-radius: 50% 50% 50% 50%; background: red; animation: floatUp 8s linear infinite; }
+
+@keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(-120vh) rotate(360deg); } }
+
+</style>
+</head>
+<body><h1>🎉 تولد مبارک عباس آفریدون 🎉</h1><div id="clock"></div>
+<div id="age"></div>
+<div id="days"></div>
+<h2>شمارش معکوس تا تولد بعدی</h2>
+<div id="countdown"></div><audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  مرورگر شما از پخش صدا پشتیبانی نمی‌کند.
+</audio><script>
+// ساعت زنده
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').innerText = now.toLocaleTimeString('fa-IR');
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// محاسبه سن و روزها
+const birthDate = new Date(1371, 10, 13);
+function calculateAge() {
+  const now = new Date();
+  let age = now.getFullYear() - birthDate.getFullYear();
+  const m = now.getMonth() - birthDate.getMonth();
+  if (m < 0 || (m === 0 && now.getDate() < birthDate.getDate())) age--;
+  const days = Math.floor((now - birthDate) / (1000*60*60*24));
+  document.getElementById('age').innerText = `سن شما: ${age} سال`;
+  document.getElementById('days').innerText = `تعداد روزهای زندگی: ${days} روز`;
+}
+calculateAge();
+setInterval(calculateAge, 1000*60*60);
+
+// شمارش معکوس تولد
+function countdown() {
+  const now = new Date();
+  let nextBirthday = new Date(now.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+  if (now > nextBirthday) nextBirthday.setFullYear(nextBirthday.getFullYear()+1);
+  const diff = nextBirthday - now;
+  const days = Math.floor(diff / (1000*60*60*24));
+  const hours = Math.floor((diff / (1000*60*60)) % 24);
+  const minutes = Math.floor((diff / (1000*60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+  document.getElementById('countdown').innerText = `${days} روز ${hours} ساعت ${minutes} دقیقه ${seconds} ثانیه`;
+}
+setInterval(countdown, 1000);
+countdown();
+
+// ایجاد بادکنک‌ها
+function createBalloons(count=30) {
+  for(let i=0;i<count;i++){
+    const balloon = document.createElement('div');
+    balloon.className = 'balloon';
+    balloon.style.background = `hsl(${Math.random()*360}, 70%, 60%)`;
+    balloon.style.left = Math.random()*100 + 'vw';
+    balloon.style.animationDuration = (5 + Math.random()*5) + 's';
+    balloon.style.width = (30+Math.random()*40) + 'px';
+    balloon.style.height = (40+Math.random()*50) + 'px';
+    document.body.appendChild(balloon);
+  }
+}
+createBalloons();
+</script></body>
+</html>
